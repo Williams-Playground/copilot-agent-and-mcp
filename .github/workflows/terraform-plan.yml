@@ -1,0 +1,114 @@
+# generated-by-copilot: Terraform plan workflow — runs on every pull request targeting main.
+# Authenticates to Azure using OIDC (Workload Identity Federation) — no stored passwords.
+# Required GitHub secrets:
+#   AZURE_CLIENT_ID       — Service principal / managed identity client ID
+#   AZURE_TENANT_ID       — Azure AD tenant ID
+#   AZURE_SUBSCRIPTION_ID — Target Azure subscription ID
+#   TF_VAR_JWT_SECRET     — JWT signing secret (sensitive; min 32 chars)
+# Required GitHub variables (non-sensitive):
+#   TF_BACKEND_RESOURCE_GROUP    — resource group holding the tfstate storage account
+#   TF_BACKEND_STORAGE_ACCOUNT   — storage account name for tfstate
+#   TF_BACKEND_CONTAINER         — blob container name (e.g. tfstate)
+#   TF_BACKEND_KEY               — state file blob key (e.g. bookfavorites/prod.tfstate)
+
+name: "Terraform Plan"
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-plan.yml"
+
+permissions:
+  contents: read
+  id-token: write       # required for OIDC token issuance
+  pull-requests: write  # allows posting the plan as a PR comment
+
+jobs:
+  terraform-plan:
+    name: "Plan"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      # generated-by-copilot: Checkout the repository at the PR head SHA.
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # generated-by-copilot: Install the Terraform CLI (version must satisfy >= 1.9 in backend.tf).
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9"
+
+      # generated-by-copilot: Authenticate to Azure via OIDC — no client secret required.
+      # The service principal must be configured with a federated credential for this
+      # repository + environment (subject: repo:<owner>/<repo>:pull_request).
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # generated-by-copilot: Initialise Terraform with the remote state backend.
+      # Backend values are injected as -backend-config flags so the backend "azurerm"
+      # block in backend.tf can stay empty (no hardcoded values in source).
+      - name: Terraform Init
+        run: |
+          terraform init \
+            -backend-config="resource_group_name=${{ vars.TF_BACKEND_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TF_BACKEND_STORAGE_ACCOUNT }}" \
+            -backend-config="container_name=${{ vars.TF_BACKEND_CONTAINER }}" \
+            -backend-config="key=${{ vars.TF_BACKEND_KEY }}" \
+            -backend-config="use_oidc=true"
+
+      # generated-by-copilot: Validate HCL syntax and internal consistency.
+      - name: Terraform Validate
+        run: terraform validate
+
+      # generated-by-copilot: Generate the plan and save it as an artifact for the apply job.
+      - name: Terraform Plan
+        id: plan
+        run: |
+          terraform plan \
+            -var="jwt_secret=${{ secrets.TF_VAR_JWT_SECRET }}" \
+            -out=tfplan.binary \
+            -no-color 2>&1 | tee plan.txt
+        continue-on-error: true
+
+      # generated-by-copilot: Post a concise plan summary to the pull request for review.
+      - name: Post Plan Comment
+        uses: actions/github-script@v7
+        if: github.event_name == 'pull_request'
+        with:
+          script: |
+            const fs = require('fs');
+            const plan = fs.readFileSync('infra/plan.txt', 'utf8');
+            const truncated = plan.length > 60000
+              ? plan.slice(0, 60000) + '\n\n[...output truncated — download artifact for full plan]'
+              : plan;
+            const body = `## Terraform Plan\n\n<details><summary>Show Plan</summary>\n\n\`\`\`hcl\n${truncated}\n\`\`\`\n</details>`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });
+
+      # generated-by-copilot: Upload the binary plan so the apply workflow can reuse it.
+      - name: Upload Plan Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfplan
+          path: infra/tfplan.binary
+          retention-days: 5
+
+      # generated-by-copilot: Fail the job if the plan step exited with an error.
+      - name: Fail on Plan Error
+        if: steps.plan.outcome == 'failure'
+        run: exit 1

@@ -31,3 +31,13 @@ coverage/
 # IDE
 .idea/
 *.iml
+
+# Terraform — generated-by-copilot
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/*.tfplan
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
+infra/terraform.tfvars
+# Keep the example file in source control (no real secrets inside):
+!infra/terraform.tfvars.example

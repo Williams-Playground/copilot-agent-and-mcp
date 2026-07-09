@@ -1,0 +1,81 @@
+# generated-by-copilot: Terraform test workflow — runs `terraform test` with mock providers.
+# No Azure credentials are required because all tests use mock_provider blocks.
+# Triggered on every push and pull request that touches the infra/ directory.
+
+name: "Terraform Test"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-test.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-test.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: write  # allows posting test results as PR comments
+
+jobs:
+  terraform-test:
+    name: "Test"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      # generated-by-copilot: Checkout the repository.
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # generated-by-copilot: Install Terraform CLI >= 1.9 (required for `terraform test`
+      # with mock_provider support, introduced in Terraform 1.7).
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9"
+
+      # generated-by-copilot: Initialise Terraform in local mode (no backend).
+      # The -backend=false flag skips backend initialisation so no credentials are needed.
+      - name: Terraform Init (no backend)
+        run: terraform init -backend=false
+
+      # generated-by-copilot: Run the HCL test suite defined in infra/tests/main.tftest.hcl.
+      # All 8 tests use command = plan with mock providers so no real Azure API calls are made.
+      - name: Terraform Test
+        id: test
+        run: terraform test -verbose 2>&1 | tee test-results.txt
+        continue-on-error: true
+
+      # generated-by-copilot: Post test results as a PR comment for visibility.
+      - name: Post Test Results
+        uses: actions/github-script@v7
+        if: github.event_name == 'pull_request'
+        with:
+          script: |
+            const fs = require('fs');
+            const results = fs.readFileSync('infra/test-results.txt', 'utf8');
+            const truncated = results.length > 60000
+              ? results.slice(0, 60000) + '\n\n[...output truncated]'
+              : results;
+            const status = '${{ steps.test.outcome }}' === 'success' ? '✅ Passed' : '❌ Failed';
+            const body = `## Terraform Test Results — ${status}\n\n<details><summary>Show Output</summary>\n\n\`\`\`\n${truncated}\n\`\`\`\n</details>`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });
+
+      # generated-by-copilot: Fail the job if any test failed.
+      - name: Fail on Test Error
+        if: steps.test.outcome == 'failure'
+        run: exit 1
