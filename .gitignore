@@ -31,3 +31,11 @@ coverage/
 # IDE
 .idea/
 *.iml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+tfplan
+plan_output.txt
