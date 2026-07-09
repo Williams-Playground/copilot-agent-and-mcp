@@ -20,7 +20,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Preflight credentials check
+        id: preflight
+        working-directory: terraform
+        run: |
+          if [ -n "${{ secrets.AZURE_CLIENT_ID }}" ] && [ -n "${{ secrets.AZURE_TENANT_ID }}" ] && [ -n "${{ secrets.AZURE_SUBSCRIPTION_ID }}" ] && [ -n "${{ secrets.TF_BACKEND_RESOURCE_GROUP }}" ] && [ -n "${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}" ] && [ -n "${{ secrets.TF_BACKEND_CONTAINER }}" ]; then
+            echo "can_plan=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_plan=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "Terraform plan skipped: missing required GitHub Actions secrets."
+              echo "Required secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, TF_BACKEND_RESOURCE_GROUP, TF_BACKEND_STORAGE_ACCOUNT, TF_BACKEND_CONTAINER."
+            } > plan_output.txt
+          fi
+
       - name: Azure Login (OIDC)
+        if: steps.preflight.outputs.can_plan == 'true'
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -28,11 +43,13 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Setup Terraform
+        if: steps.preflight.outputs.can_plan == 'true'
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.12.0"
 
       - name: Terraform Init
+        if: steps.preflight.outputs.can_plan == 'true'
         working-directory: terraform
         run: |
           terraform init \
@@ -47,11 +64,13 @@ jobs:
           ARM_USE_OIDC: "true"
 
       - name: Terraform Validate
+        if: steps.preflight.outputs.can_plan == 'true'
         working-directory: terraform
         run: terraform validate
 
       - name: Terraform Plan
         id: plan
+        if: steps.preflight.outputs.can_plan == 'true'
         working-directory: terraform
         run: |
           terraform plan \
@@ -70,7 +89,9 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const output = fs.readFileSync('terraform/plan_output.txt', 'utf8');
+            const output = fs.existsSync('terraform/plan_output.txt')
+              ? fs.readFileSync('terraform/plan_output.txt', 'utf8')
+              : 'Terraform plan output file not found. Review earlier workflow step logs for details.';
             const body = `## Terraform Plan\n\`\`\`\n${output.slice(0, 65000)}\n\`\`\``;
             github.rest.issues.createComment({
               issue_number: context.issue.number,
