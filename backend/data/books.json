@@ -2,256 +2,358 @@
   {
     "id": "1",
     "title": "To Kill a Mockingbird",
-    "author": "Harper Lee"
+    "author": "Harper Lee",
+    "date": "1960-07-11",
+    "description": "Set in the American South during the 1930s, this Pulitzer Prize-winning novel follows the story of Scout Finch and her father Atticus as he defends a black man accused of rape, exploring themes of racial injustice, moral growth, and the loss of innocence."
   },
   {
     "id": "2",
     "title": "1984",
-    "author": "George Orwell"
+    "author": "George Orwell",
+    "date": "1949-06-08",
+    "description": "A dystopian social science fiction that follows Winston Smith as he rebels against the totalitarian regime of Oceania. The novel explores themes of surveillance, censorship, and the manipulation of truth."
   },
   {
     "id": "3",
     "title": "Pride and Prejudice",
-    "author": "Jane Austen"
+    "author": "Jane Austen",
+    "date": "1813-01-28",
+    "description": "A romantic novel following Elizabeth Bennet as she deals with issues of manners, upbringing, morality, education, and marriage in the society of the landed gentry of early 19th-century England."
   },
   {
     "id": "4",
     "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald"
+    "author": "F. Scott Fitzgerald",
+    "date": "1925-04-10",
+    "description": "Set in the Jazz Age on Long Island, the novel depicts narrator Nick Carraway's interactions with mysterious millionaire Jay Gatsby and Gatsby's obsession to reunite with his former lover, Daisy Buchanan."
   },
   {
     "id": "5",
     "title": "Moby-Dick",
-    "author": "Herman Melville"
+    "author": "Herman Melville",
+    "date": "1851-10-18",
+    "description": "The epic tale of Captain Ahab's obsessive quest for revenge against Moby Dick, the white whale that bit off his leg. A complex exploration of good and evil, obsession, and nature."
   },
   {
     "id": "6",
     "title": "War and Peace",
-    "author": "Leo Tolstoy"
+    "author": "Leo Tolstoy",
+    "date": "1869-01-01",
+    "description": "An epic novel following five aristocratic families in Russia during the Napoleonic Era, exploring themes of love, war, marriage, and death."
   },
   {
     "id": "7",
     "title": "The Catcher in the Rye",
-    "author": "J.D. Salinger"
+    "author": "J.D. Salinger",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "8",
     "title": "The Hobbit",
-    "author": "J.R.R. Tolkien"
+    "author": "J.R.R. Tolkien",
+    "date": "1937-09-21",
+    "description": "The adventures of home-loving hobbit Bilbo Baggins, who is convinced by the wizard Gandalf to join a group of dwarves in their quest to reclaim their mountain home from a dragon."
   },
   {
     "id": "9",
     "title": "Brave New World",
-    "author": "Aldous Huxley"
+    "author": "Aldous Huxley",
+    "date": "1932-01-01",
+    "description": "Set in a futuristic World State, the novel anticipates developments in reproductive technology, sleep-learning, psychological manipulation, and classical conditioning that combine to change society."
   },
   {
     "id": "10",
     "title": "Crime and Punishment",
-    "author": "Fyodor Dostoevsky"
+    "author": "Fyodor Dostoevsky",
+    "date": "1866-01-01",
+    "description": "A psychological novel that follows Rodion Raskolnikov, an impoverished ex-student in Saint Petersburg who formulates a plan to kill an unscrupulous pawnbroker for her money."
   },
   {
     "id": "11",
     "title": "The Odyssey",
-    "author": "Homer"
+    "author": "Homer",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "12",
     "title": "The Brothers Karamazov",
-    "author": "Fyodor Dostoevsky"
+    "author": "Fyodor Dostoevsky",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "13",
     "title": "Wuthering Heights",
-    "author": "Emily Brontë"
+    "author": "Emily Brontë",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "14",
     "title": "Jane Eyre",
-    "author": "Charlotte Brontë"
+    "author": "Charlotte Brontë",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "15",
     "title": "The Divine Comedy",
-    "author": "Dante Alighieri"
+    "author": "Dante Alighieri",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "16",
     "title": "The Lord of the Rings",
-    "author": "J.R.R. Tolkien"
+    "author": "J.R.R. Tolkien",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "17",
     "title": "Great Expectations",
-    "author": "Charles Dickens"
+    "author": "Charles Dickens",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "18",
     "title": "Anna Karenina",
-    "author": "Leo Tolstoy"
+    "author": "Leo Tolstoy",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "19",
     "title": "Don Quixote",
-    "author": "Miguel de Cervantes"
+    "author": "Miguel de Cervantes",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "20",
     "title": "The Grapes of Wrath",
-    "author": "John Steinbeck"
+    "author": "John Steinbeck",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "21",
     "title": "Ulysses",
-    "author": "James Joyce"
+    "author": "James Joyce",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "22",
     "title": "Madame Bovary",
-    "author": "Gustave Flaubert"
+    "author": "Gustave Flaubert",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "23",
     "title": "The Iliad",
-    "author": "Homer"
+    "author": "Homer",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "24",
     "title": "Les Misérables",
-    "author": "Victor Hugo"
+    "author": "Victor Hugo",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "25",
     "title": "A Tale of Two Cities",
-    "author": "Charles Dickens"
+    "author": "Charles Dickens",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "26",
     "title": "Fahrenheit 451",
-    "author": "Ray Bradbury"
+    "author": "Ray Bradbury",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "27",
     "title": "Dracula",
-    "author": "Bram Stoker"
+    "author": "Bram Stoker",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "28",
     "title": "Frankenstein",
-    "author": "Mary Shelley"
+    "author": "Mary Shelley",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "29",
     "title": "The Sun Also Rises",
-    "author": "Ernest Hemingway"
+    "author": "Ernest Hemingway",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "30",
     "title": "The Picture of Dorian Gray",
-    "author": "Oscar Wilde"
+    "author": "Oscar Wilde",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "31",
     "title": "The Count of Monte Cristo",
-    "author": "Alexandre Dumas"
+    "author": "Alexandre Dumas",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "32",
     "title": "The Old Man and the Sea",
-    "author": "Ernest Hemingway"
+    "author": "Ernest Hemingway",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "33",
     "title": "Lolita",
-    "author": "Vladimir Nabokov"
+    "author": "Vladimir Nabokov",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "34",
     "title": "Catch-22",
-    "author": "Joseph Heller"
+    "author": "Joseph Heller",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "35",
     "title": "The Stranger",
-    "author": "Albert Camus"
+    "author": "Albert Camus",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "36",
     "title": "Rebecca",
-    "author": "Daphne du Maurier"
+    "author": "Daphne du Maurier",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "37",
     "title": "The Sound and the Fury",
-    "author": "William Faulkner"
+    "author": "William Faulkner",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "38",
     "title": "David Copperfield",
-    "author": "Charles Dickens"
+    "author": "Charles Dickens",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "39",
     "title": "Gone with the Wind",
-    "author": "Margaret Mitchell"
+    "author": "Margaret Mitchell",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "40",
     "title": "The Scarlet Letter",
-    "author": "Nathaniel Hawthorne"
+    "author": "Nathaniel Hawthorne",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "41",
     "title": "Persuasion",
-    "author": "Jane Austen"
+    "author": "Jane Austen",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "42",
     "title": "Emma",
-    "author": "Jane Austen"
+    "author": "Jane Austen",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "43",
     "title": "Sense and Sensibility",
-    "author": "Jane Austen"
+    "author": "Jane Austen",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "44",
     "title": "The Alchemist",
-    "author": "Paulo Coelho"
+    "author": "Paulo Coelho",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "45",
     "title": "The Kite Runner",
-    "author": "Khaled Hosseini"
+    "author": "Khaled Hosseini",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "46",
     "title": "Life of Pi",
-    "author": "Yann Martel"
+    "author": "Yann Martel",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "47",
     "title": "Slaughterhouse-Five",
-    "author": "Kurt Vonnegut"
+    "author": "Kurt Vonnegut",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "48",
     "title": "Beloved",
-    "author": "Toni Morrison"
+    "author": "Toni Morrison",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "49",
     "title": "The Road",
-    "author": "Cormac McCarthy"
+    "author": "Cormac McCarthy",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "50",
     "title": "The Secret Garden",
-    "author": "Frances Hodgson Burnett"
+    "author": "Frances Hodgson Burnett",
+    "date": null,
+    "description": "No description available from book-database MCP server."
   },
   {
     "id": "1749802373204",
     "title": "Test Book",
-    "author": "Test Author"
+    "author": "Test Author",
+    "date": "2025-06-20",
+    "description": "A placeholder entry for testing purposes."
   }
 ]
