@@ -1,0 +1,18 @@
+# generated-by-copilot: Example variable values — copy this file to terraform.tfvars
+# and fill in your real values.  terraform.tfvars is listed in .gitignore so that
+# secrets never end up in source control.
+#
+# Usage:
+#   cp terraform.tfvars.example terraform.tfvars
+#   # Edit terraform.tfvars — at minimum set jwt_secret
+#   terraform plan -var-file=terraform.tfvars
+
+app_name    = "bookfavorites"
+environment = "prod"
+location    = "eastus2"
+
+# generated-by-copilot: jwt_secret is sensitive — do NOT commit real values.
+# Preferred approach: set the environment variable TF_VAR_jwt_secret in your shell
+# or CI/CD pipeline secrets store and omit this key from terraform.tfvars entirely.
+#
+# jwt_secret = "<REPLACE: minimum 32-character random string>"

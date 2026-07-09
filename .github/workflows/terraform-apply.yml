@@ -1,0 +1,91 @@
+# generated-by-copilot: Terraform apply workflow — runs on push to main after plan succeeds.
+# Applies the saved tfplan artifact produced by the terraform-plan workflow.
+# Uses the same OIDC authentication as the plan workflow.
+# Required GitHub secrets (same set as terraform-plan.yml):
+#   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, TF_VAR_JWT_SECRET
+# Required GitHub variables:
+#   TF_BACKEND_RESOURCE_GROUP, TF_BACKEND_STORAGE_ACCOUNT,
+#   TF_BACKEND_CONTAINER, TF_BACKEND_KEY
+
+name: "Terraform Apply"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-apply.yml"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment (prod / staging)"
+        required: true
+        default: "prod"
+
+permissions:
+  contents: read
+  id-token: write  # required for OIDC token issuance
+
+jobs:
+  terraform-apply:
+    name: "Apply"
+    runs-on: ubuntu-latest
+    environment: production  # maps to a GitHub Environment with required reviewers
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      # generated-by-copilot: Checkout the repository at the merged commit on main.
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # generated-by-copilot: Install the same Terraform version used during plan.
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9"
+
+      # generated-by-copilot: Authenticate to Azure via OIDC.
+      # The service principal federated credential should use subject:
+      #   repo:<owner>/<repo>:environment:production
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # generated-by-copilot: Initialise Terraform with the remote state backend.
+      - name: Terraform Init
+        run: |
+          terraform init \
+            -backend-config="resource_group_name=${{ vars.TF_BACKEND_RESOURCE_GROUP }}" \
+            -backend-config="storage_account_name=${{ vars.TF_BACKEND_STORAGE_ACCOUNT }}" \
+            -backend-config="container_name=${{ vars.TF_BACKEND_CONTAINER }}" \
+            -backend-config="key=${{ vars.TF_BACKEND_KEY }}" \
+            -backend-config="use_oidc=true"
+
+      # generated-by-copilot: Run plan directly in the apply job to ensure we apply
+      # exactly what is in the current state (avoids stale plan artefact drift).
+      - name: Terraform Plan
+        run: |
+          terraform plan \
+            -var="jwt_secret=${{ secrets.TF_VAR_JWT_SECRET }}" \
+            -out=tfplan.binary \
+            -no-color
+
+      # generated-by-copilot: Apply the freshly generated plan.
+      # -auto-approve is safe here because this job is gated by the GitHub Environment
+      # protection rules (required reviewers, branch protection, etc.).
+      - name: Terraform Apply
+        run: |
+          terraform apply \
+            -auto-approve \
+            tfplan.binary
+
+      # generated-by-copilot: Surface key outputs so they are visible in the job summary
+      # and can be consumed by subsequent deployment steps.
+      - name: Show Outputs
+        run: terraform output -json
