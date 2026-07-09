@@ -15,7 +15,7 @@
 # Setup Steps (Option B)
 - https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/how-to/github-copilot-coding-agent
 
-# Security Alert Remediation
+# Security Alert Remediation (Option A)
 
 We'll use a security alert to demonstrate Copilot Cloud Agent's capabilities with MCP:
 
@@ -26,6 +26,25 @@ We'll use a security alert to demonstrate Copilot Cloud Agent's capabilities wit
 Create an issue to fix the security alert:
 - Title: `Fix alert <alert title>`
 - Body: `Fix <link-to-the-vulnerability-found>`
+```
+
+# Azure Configuration (Option B)
+
+```prompt
+- Title: Add terraform configuration to deploy this to Azure
+- Body:
+## Description
+- Use the Azure Verified Modules https://azure.github.io/Azure-Verified-Modules/indexes/terraform/tf-pattern-modules/ to write terraform to deploy the frontend and backend of this application
+- You must also create separate github actions pipelines after creating the terraform
+
+## Requirements
+- Always prioritize official HashiCorp provider modules over personal forks.
+- Always generate an explicit `required_providers` block with exact versions.
+- Enforce backend definitions inside a `terraform` block.
+- Must be in the eastus2 region
+- Must use app services with private networking
+- Keep the code consise and secure
+- Make sure each configuration has tests written with terraform test and an automated pipeline is configured to run the tests
 ```
 
 3. Assign the issue to Copilot.
