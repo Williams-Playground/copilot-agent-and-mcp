@@ -5,7 +5,7 @@
     "book-database": {
       "command": "node",
       "args": [
-        "/path-to/github-copilot-agent/book-database/build/index.js"
+        "/Users/tjedwards/Library/CloudStorage/OneDrive-3Cloud/Documents/Customers/Mitchell/copilot/repos/copilot-mcp/build/index.js"
       ]
     }
   }
