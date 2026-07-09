@@ -1,4 +1,4 @@
-# Setup Steps
+# Setup Steps (Option A)
 
 - Enable GitHub Advanced Security and Code Scanning with the CodeQL extended queries:
   - Go to the `Settings` tab of your repository
@@ -11,6 +11,9 @@
   - Click on `Enable CodeQL`
 - Wait for the first CodeQL analysis to be completed and a vulnerability to be detected
 - Create a Personal Access Token (fine-grained) with: `Read` access to `code`, `issues`, `metadata`, and `security events`.
+
+# Setup Steps (Option B)
+- https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/how-to/github-copilot-coding-agent
 
 # Security Alert Remediation
 
