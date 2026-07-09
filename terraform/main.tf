@@ -18,7 +18,7 @@ module "resource_group" {
 # ---------------------------------------------------------------------------
 module "vnet" {
   source  = "Azure/avm-res-network-virtualnetwork/azurerm"
-  version = "0.19.0"
+  version = "0.17.1"
 
   name             = "vnet-${var.app_name}"
   location         = var.location
